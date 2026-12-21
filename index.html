@@ -75,11 +75,11 @@
        שהטופס לא יקפוץ, ו-max-width/max-height מונעים ממנו לבלוע את המסך
        בטלפון - סרטון לאורך ברוחב מלא היה יוצא גבוה מהמסך עצמו. */
     width: 100%;
-    /* 35vh הוא הרוחב שנותן גובה של ~62vh ביחס הזה - מגבילים את הרוחב ולא
+    /* 20vh הוא הרוחב שנותן גובה של ~36vh ביחס הזה - קטן מספיק כדי שהטופס יתחיל להיראות בלי גלילה - מגבילים את הרוחב ולא
        את הגובה, כדי שהמסגרת תישאר בדיוק על מידות הסרטון ובלי פסים שחורים */
-    max-width: min(300px, 35vh);
+    max-width: min(220px, 20vh);
     aspect-ratio: 478 / 850;
-    margin: 22px auto 0;       /* יושב מתחת לטופס, ממורכז */
+    margin: 6px auto 16px;     /* בין הטקסט לטופס, ממורכז */
     background: #e9ecee;
     border: 1px solid var(--line);
     border-radius: 16px;
@@ -151,6 +151,15 @@
   <form id="lead-form" novalidate>
     <h1>יופי ואור שתקחי איתך<br>לכל&nbsp;מקום&nbsp;❤️</h1>
     <p class="lead">תכשיט מרהיב עם משמעות קבלית עמוקה, השראה וסמליות עתיקה ומזל מאיר שתלווה אותך בכל&nbsp;רגע.&nbsp;✨</p>
+    <!-- video.mp4 בשורש ה-repo, כמו הלוגו. preload="metadata" ולא autoplay:
+         רוב הגולשים על סלולר, ולא מורידים להם 4.5MB לפני שביקשו.
+         playsinline קריטי באייפון - בלעדיו הנגן קופץ למסך מלא ומוציא אותם
+         מהעמוד. אם הקובץ חסר, מסתירים את הנגן במקום להשאיר מלבן שבור.
+         יושב בין הטקסט לטופס, בתוך ה-form, כדי שייעלם יחד איתו כשמסך התודה עולה. -->
+    <video class="video" id="video"
+           src="video.mp4"
+           controls playsinline preload="metadata"
+           onerror="this.style.display='none'"></video>
     <p class="cta">גלי את קולקציית תכשיטי האור<br>והזמיני עכשיו&nbsp;<span class="arrow">↓</span></p>
 
     <div class="card">
@@ -165,15 +174,6 @@
       <button type="submit" id="submit">שליחת פרטים</button>
     </div>
 
-    <!-- video.mp4 בשורש ה-repo, כמו הלוגו. preload="metadata" ולא autoplay:
-         רוב הגולשים על סלולר, ולא מורידים להם 4.5MB לפני שביקשו.
-         playsinline קריטי באייפון - בלעדיו הנגן קופץ למסך מלא ומוציא אותם
-         מהעמוד. אם הקובץ חסר, מסתירים את הנגן במקום להשאיר מלבן שבור.
-         יושב בתוך ה-form, כדי שייעלם יחד איתו כשמסך התודה עולה. -->
-    <video class="video" id="video"
-           src="video.mp4"
-           controls playsinline preload="metadata"
-           onerror="this.style.display='none'"></video>
   </form>
 
   <div id="done" class="hidden">
