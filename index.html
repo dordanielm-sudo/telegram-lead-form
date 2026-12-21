@@ -62,11 +62,11 @@
     color: var(--text);
   }
   p.cta {
-    margin: 0 auto 22px;
+    margin: 4px auto 22px;
     max-width: 350px;
-    font-size: 18px; font-weight: 700; line-height: 1.5;
+    font-size: 18px; font-weight: 700; line-height: 1.55;
     text-align: center;
-    color: var(--gold-d);
+    color: var(--teal-d);
   }
 
   .video {
@@ -120,6 +120,20 @@
   }
   .hidden { display: none; }
 
+  /* החץ קופץ כלפי הטופס כדי למשוך את העין */
+  .arrow {
+    display: inline-block;
+    color: var(--gold);
+    font-weight: 900; font-size: 1.9em; line-height: 1;
+    vertical-align: middle;
+    text-shadow: 0 2px 6px rgba(168, 130, 44, .35);
+    animation: nudge 1.1s ease-in-out infinite;
+  }
+  @keyframes nudge {
+    0%, 100% { transform: translateY(-2px); }
+    50%      { transform: translateY(6px); }
+  }
+  @media (prefers-reduced-motion: reduce) { .arrow { animation: none; } }
   #done { text-align: center; }
   #done h1 { margin-bottom: 12px; }
   #done p { margin: 0 auto; max-width: 320px; font-size: 17px; line-height: 1.6; color: var(--muted); }
@@ -135,9 +149,9 @@
        onerror="this.style.display='none'">
 
   <form id="lead-form" novalidate>
-    <h1>יופי ואור שתקחי איתך לכל מקום❤️</h1>
-    <p class="lead">תכשיט מרהיב עם משמעות קבלית עמוקה, השראה וסמליות עתיקה ומזל מאיר שתלווה אותך בכל רגע.💥</p>
-    <p class="cta">גלי את קולקציית תכשיטי האור והזמיני עכשיו &gt;&gt;&gt;</p>
+    <h1>יופי ואור שתקחי איתך<br>לכל&nbsp;מקום&nbsp;❤️</h1>
+    <p class="lead">תכשיט מרהיב עם משמעות קבלית עמוקה, השראה וסמליות עתיקה ומזל מאיר שתלווה אותך בכל&nbsp;רגע.&nbsp;✨</p>
+    <p class="cta">גלי את קולקציית תכשיטי האור<br>והזמיני עכשיו&nbsp;<span class="arrow">↓</span></p>
 
     <div class="card">
       <p id="error" class="error hidden"></p>
